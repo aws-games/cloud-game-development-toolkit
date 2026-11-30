@@ -90,13 +90,13 @@ jobs:
           # Compare the built site with existing preview (mike-based location)
           if [ -d "/tmp/gh-pages/preview-pr-${PR_NUMBER}" ]; then
             if diff -qr site "/tmp/gh-pages/preview-pr-${PR_NUMBER}" > /dev/null 2>&1; then
-              echo "has_changes=false" >> $GITHUB_OUTPUT
+              echo "has_changes=false" >> "$GITHUB_OUTPUT"
             else
-              echo "has_changes=true" >> $GITHUB_OUTPUT
+              echo "has_changes=true" >> "$GITHUB_OUTPUT"
             fi
           else
             # Preview doesn't exist yet, so there are "changes" (new preview)
-            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
           fi
 
   deploy:

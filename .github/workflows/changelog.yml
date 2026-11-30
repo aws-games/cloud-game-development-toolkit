@@ -27,19 +27,19 @@ jobs:
         DESTINATION_BRANCH: changelog-${{ github.run_id }}
       run: |
         git fetch --tags origin
-        docker run --rm -v $(pwd):/workdir quay.io/git-chglog/git-chglog -o CHANGELOG.md
-        export TODAY=$( date -u '+%Y-%m-%d' )
-        export MESSAGE="chore: regenerate $FILE_TO_COMMIT for $TODAY"
-        export CONTENT=$( base64 -i $FILE_TO_COMMIT )
-        export BRANCH_SHA=$( gh api /repos/:owner/:repo/git/ref/heads/main | jq .object.sha | tr -d '"')
+        docker run --rm -v "$(pwd)":/workdir quay.io/git-chglog/git-chglog -o CHANGELOG.md
+        TODAY=$(date -u '+%Y-%m-%d')
+        MESSAGE="chore: regenerate $FILE_TO_COMMIT for $TODAY"
+        CONTENT=$(base64 -i "$FILE_TO_COMMIT")
+        BRANCH_SHA=$(gh api /repos/:owner/:repo/git/ref/heads/main | jq .object.sha | tr -d '"')
         gh api --method POST /repos/:owner/:repo/git/refs \
           --field "ref=refs/heads/$DESTINATION_BRANCH" \
           --field "sha=$BRANCH_SHA"
-        export SHA=$( gh api -XGET /repos/:owner/:repo/contents/$FILE_TO_COMMIT -F ref=refs/heads/$DESTINATION_BRANCH  | jq .sha | tr -d '"')
-        gh api --method PUT /repos/:owner/:repo/contents/$FILE_TO_COMMIT \
+        SHA=$(gh api -XGET "/repos/:owner/:repo/contents/$FILE_TO_COMMIT" -F "ref=refs/heads/$DESTINATION_BRANCH" | jq .sha | tr -d '"')
+        gh api --method PUT "/repos/:owner/:repo/contents/$FILE_TO_COMMIT" \
           --field message="$MESSAGE" \
           --field content="$CONTENT" \
           --field encoding="base64" \
           --field branch="$DESTINATION_BRANCH" \
-          --field sha=$SHA
-        gh pr create --title "chore: update changelog" --body "This is an auto-generated PR to update the changelog." --base main --head $DESTINATION_BRANCH
+          --field "sha=$SHA"
+        gh pr create --title "chore: update changelog" --body "This is an auto-generated PR to update the changelog." --base main --head "$DESTINATION_BRANCH"

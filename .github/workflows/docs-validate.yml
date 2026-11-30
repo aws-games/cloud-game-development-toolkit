@@ -44,11 +44,11 @@ jobs:
         id: scope
         run: |
           if [ "${{ github.event_name }}" == "pull_request" ]; then
-            echo "scope=changed" >> $GITHUB_OUTPUT
+            echo "scope=changed" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" == "workflow_call" ]; then
-            echo "scope=${{ inputs.scope || 'all' }}" >> $GITHUB_OUTPUT
+            echo "scope=${{ inputs.scope || 'all' }}" >> "$GITHUB_OUTPUT"
           else
-            echo "scope=all" >> $GITHUB_OUTPUT
+            echo "scope=all" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Get changed markdown/html files
@@ -97,11 +97,11 @@ jobs:
         id: scope
         run: |
           if [ "${{ github.event_name }}" == "pull_request" ]; then
-            echo "scope=changed" >> $GITHUB_OUTPUT
+            echo "scope=changed" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" == "workflow_call" ]; then
-            echo "scope=${{ inputs.scope || 'all' }}" >> $GITHUB_OUTPUT
+            echo "scope=${{ inputs.scope || 'all' }}" >> "$GITHUB_OUTPUT"
           else
-            echo "scope=all" >> $GITHUB_OUTPUT
+            echo "scope=all" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Get changed markdown files
