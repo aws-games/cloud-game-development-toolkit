@@ -64,7 +64,7 @@ jobs:
           fi
 
           echo "Modules to test: $dirs"
-          echo "test_dirs=$dirs" >> $GITHUB_OUTPUT
+          echo "test_dirs=$dirs" >> "$GITHUB_OUTPUT"
 
   test:
     name: Test ${{ matrix.module }}
@@ -87,11 +87,11 @@ jobs:
         run: |
           echo "::group::Checking for tests in ${{ matrix.module }}"
           if [ -d "modules/${{ matrix.module }}/tests" ] && [ -n "$(find modules/${{ matrix.module }}/tests -name '*.tftest.hcl')" ]; then
-            echo "has_tests=true" >> $GITHUB_OUTPUT
+            echo "has_tests=true" >> "$GITHUB_OUTPUT"
             echo "✅ Found tests"
             find modules/${{ matrix.module }}/tests -name '*.tftest.hcl' | head -5
           else
-            echo "has_tests=false" >> $GITHUB_OUTPUT
+            echo "has_tests=false" >> "$GITHUB_OUTPUT"
             echo "ℹ️ No tests found"
           fi
           echo "::endgroup::"
